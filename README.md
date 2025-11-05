@@ -2,7 +2,7 @@
 
 **Version:** 1.0  
 **Date:** November 2025  
-**Author:** DevOps Engineering Team  
+**Author:** Shany Abady
 
 ---
 
@@ -38,7 +38,6 @@ The design ensures **high availability**, **resiliency**, and **automated disast
 
 - Deployed in **Region A (EKS Primary)**  
 - Manages Kubernetes manifests for all three regions using the **App of Apps** pattern  
-- Syncs workloads automatically across clusters via **Workload Identity Federation**  
 
 ### 2. **Prometheus – Observability & Health Metrics**
 
@@ -196,47 +195,6 @@ terraform/
     ├── load-balancer.tf
     ├── dns-records.tf
     └── health-checks.tf
-```
-
-## 🔍 GitOps Repository Structure
-```
-gitops/
-├── apps/
-│   ├── region-a/
-│   │   ├── workloads/
-│   │   │   ├── api-deployment.yaml
-│   │   │   ├── frontend-deployment.yaml
-│   │   │   └── ingress.yaml
-│   │   ├── keda/
-│   │   │   └── scaledobject.yaml
-│   │   ├── karpenter/
-│   │   │   └── provisioner.yaml
-│   │   └── prometheus/
-│   │       └── values.yaml
-│   │
-│   ├── region-b/
-│   ├── region-c/
-│   │   ├── workloads/
-│   │   │   ├── api-deployment.yaml
-│   │   │   └── ingress.yaml
-│   │   ├── keda/
-│   │   │   └── scaledobject-failover.yaml
-│   │   ├── karpenter/
-│   │   │   └── provisioner-gke.yaml
-│   │   └── prometheus/
-│   │       ├── gmp-config.yaml
-│   │       └── federation.yaml
-│   │
-│   └── globals/
-│       ├── cloudflare/
-│       │   ├── lb-config.yaml
-│       │   └── dns.yaml
-│       └── federation/
-│           └── prometheus-federation.yaml
-│
-└── cluster-root/
-    ├── argocd-root.yaml
-    └── project-default.yaml
 ```
 
 ## ☁️ Cross-Cloud Connectivity
